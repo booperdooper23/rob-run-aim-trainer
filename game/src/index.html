@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ROB RUN — Aim Trainer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="view"></div>
+<div id="loading"><div class="ldBar"><div id="loadStatus">Loading game assets…</div><div class="ldTrack"><i></i></div></div></div>
+
+<div id="hud" class="dim"><div id="netHud" style="display:none"></div>
+  <div id="lowhp"></div><div id="hurt"></div><div id="dirs"></div><div id="flashOv"></div>
+  <div id="redDot"></div>
+  <div id="tags"></div>
+  <div id="vanMk"><b></b><span></span></div>
+  <div id="vanPrompt"><kbd>E</kbd><span></span></div>
+  <div id="xh"><i></i><i></i><i></i><i></i><i class="dot"></i></div>
+  <div id="hit"></div><div id="dmg"></div>
+  <div id="reload">RELOADING<div><i id="reloadBar"></i></div></div>
+  <div id="useBar"><span id="useName"></span><div><i id="useFill"></i></div></div>
+  <!-- Rob Run HUD: top-left -->
+  <div id="ver">0.7.0 · ROB RUN AIM TRAINER</div>
+  <div id="net">FPS: <b id="fpsN">0</b>&nbsp;&nbsp;&nbsp; PING: 0MS&nbsp;&nbsp;&nbsp; LOSS: 0%</div>
+  <canvas id="minimap" width="420" height="360"></canvas>
+  <div id="stats"></div>
+  <!-- compass -->
+  <div id="compass"><div id="compStrip"></div><i class="cm"></i></div>
+  <div id="topc"><div id="modeT"></div><div id="modeS"></div><div id="timer"></div></div>
+  <div id="toast"></div><div id="marks"></div><div id="feed"></div><div id="fps"></div>
+  <div id="resumeHint">CLICK TO RESUME<small>Esc for menu</small></div>
+  <!-- bottom-left: name + health -->
+  <div id="plate"><div class="pn"><i class="dot"></i><span id="pName">Player</span><span id="cash"><span></span></span></div>
+    <div class="pbar ar"><i id="arBar"></i></div><div class="pbar"><i id="hpBar"></i></div></div>
+  <div id="aimMode"><img id="aimIcon"><kbd>B</kbd></div>
+  <!-- bottom-center: creative / shop (replaces Rob Run's SHIPMENTS button) -->
+  <div id="hbtn"><kbd id="hKey">H</kbd><span id="hLabel">CREATIVE</span><svg viewBox="0 0 24 24"><path d="M10 3h4v4h-1v3h6v4h1v4h-4v-4h1v-2h-4v2h1v4h-4v-4h1v-2H7v2h1v4H4v-4h1v-4h6V7h-1z" fill="currentColor"/></svg></div>
+  <!-- bottom-right: Rob Run hotbar -->
+  <div id="ammoBox"><span id="ammo"></span><small>/ <span id="reserve"></span></small><div id="wName"></div></div>
+  <div id="hotbar">
+    <div class="hs big" data-k="weapon1"><img><kbd></kbd></div>
+    <div class="hs big" data-k="weapon2"><img><kbd></kbd></div>
+    <div class="hs q" data-q="0"><img><b></b><kbd></kbd></div><div class="hs q" data-q="1"><img><b></b><kbd></kbd></div>
+    <div class="hs q" data-q="2"><img><b></b><kbd></kbd></div><div class="hs q" data-q="3"><img><b></b><kbd></kbd></div>
+    <div class="sep"></div><div class="hs bagb" data-k="inventory"><img><kbd></kbd></div>
+  </div>
+  <img id="wIcon" style="display:none"><span id="wStat" style="display:none"></span><img id="ammoIcon" style="display:none">
+</div>
+<!-- ROB RUN INVENTORY: creative/shop (left) · bag · equipment + pouch -->
+<div id="inv" style="display:none">
+  <div class="rp" id="crePanel"><div class="rph"><b id="creTitle">CREATIVE</b><span id="creSub"></span></div>
+    <div class="cats" id="creCats"></div><div class="cregrid" id="creGrid"></div>
+    <div class="shopfoot" id="shopFoot"><span id="shopTime"></span><button id="btnNextWave">START NEXT WAVE</button></div></div>
+  <div class="rp" id="bagPanel"><div class="rph"><b>BAG</b><span class="money" id="bagMoney"></span></div><div class="baggrid" id="bagGrid"></div></div>
+  <div class="rp eqp" id="eqPanel"><div class="rph"><b>EQUIPMENT</b></div>
+    <div class="eq w" data-eq="w0"></div><div class="eq w" data-eq="w1"></div>
+    <div class="eqrow"><div class="eq s" data-eq="vest"></div><div class="eq s" data-eq="bag"></div></div>
+    <div class="rph small"><b>POUCH</b></div>
+    <div class="eqrow"><div class="eq s belt" data-eq="belt"></div><div class="pouch" id="pouchGrid"></div></div>
+    <div id="itemInfo"></div>
+    <div class="closebar"><kbd>ESC</kbd> <span id="invCloseBtn">CLOSE</span></div></div>
+</div>
+<div id="mapLoading" style="display:none;position:fixed;inset:0;z-index:99;align-items:center;justify-content:center;background:#000c url(img/loading.jpg) center/cover;font:700 28px Oswald,sans-serif;color:#fff;letter-spacing:2px"><span>Loading…</span></div>
+<div id="menu" class="hide">
+  <!-- MAIN -->
+  <div class="scr rr" id="scr_main">
+    <div class="setWm">ROB RUN</div><div class="setWm2 mm">AIM</div>
+    <div class="mmLogo">ROB RUN<span>AIM TRAINER</span></div>
+    <div class="pmList mmList">
+      <button class="pmb" data-go="play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>PLAY</button>
+      <button class="pmb" data-go="loadout" style="display:none"><svg viewBox="0 0 24 24"><path d="M2 10h14l2-2h4v3h-3l-1 2H9l-1 4H5l1-4H2z"/></svg>LOADOUT</button>
+      <button class="pmb" data-go="settings"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7 7 0 0 0-1.7-1L15 3h-4l-.3 2.9a7 7 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7 7 0 0 0 1.7 1L11 21h4l.3-2.9a7 7 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>SETTINGS</button>
+      <button class="pmb" data-go="stats"><svg viewBox="0 0 24 24"><path d="M4 20h16v-2H4zm1-4h3V9H5zm5 0h3V4h-3zm5 0h3v-5h-3z"/></svg>STATS</button>
+      <button class="pmb" id="btnExit"><svg viewBox="0 0 24 24"><path d="M4 3h10v4h-2V5H6v14h6v-2h2v4H4zm12 4 5 5-5 5-1.4-1.4 2.6-2.6H9v-2h8.2l-2.6-2.6z"/></svg>QUIT GAME</button>
+    </div>
+    <p class="mmNote">Single-player aim training on the Sale Center map: firing range, vehicle range and cop-wave survival.</p>
+    <div class="setFoot"><span class="fk info" style="margin-left:0">SINGLE PLAYER · AIM TRAINER</span></div>
+  </div>
+  <!-- PLAY -->
+  <div class="scr rr" id="scr_play">
+    <div class="setWm">PLAY</div><div class="setWm2">PLAY</div><div class="setT">PLAY</div>
+    <div class="tabs" id="playTabs"><button data-ptab="range" class="on">RANGE</button><button data-ptab="vehicles">VEHICLES</button><button data-ptab="survival">SURVIVAL</button><button data-ptab="drills">DRILLS</button></div>
+    <div class="tabp" id="ptab_range">
+<h3>FIRING RANGE</h3><p class="note lead">Bots that move like real players, 10–150 m. Bots are always at full health.</p>
+<div class="srow"><span>Bot movement</span><span class="arr"><button class="al" type="button"></button><select id="rMove"></select><b></b><button class="ar" type="button"></button></span></div>
+<div class="srow"><span>Bot speed</span><span class="arr"><button class="al" type="button"></button><select id="rSpd"><option value="game">Game (mixed)</option><option value="walk">Walk</option><option value="ads">ADS walk</option><option value="sprint">Sprint</option></select><b></b><button class="ar" type="button"></button></span></div>
+<div class="srow"><span>Distances (m)</span><span class="tog multi" id="rDistT"></span></div>
+<div class="srow"><span>Bots per distance</span><span class="sld"><input type="range" id="rPer" min="1" max="5" step="1"><output></output></span></div>
+<div class="srow"><span>Bot armor</span><span class="tog" id="rArmT"></span></div>
+<div class="srow"><span>Concrete cover</span><label class="chk"><input id="rCover" type="checkbox"><i></i></label></div>
+<div class="srow"><span>Ammo</span><span class="arr"><button class="al" type="button"></button><select id="rAmmo"><option value="inf">Infinite (no reload)</option><option value="reload">Reload, infinite reserve</option><option value="limited">Limited reserve</option></select><b></b><button class="ar" type="button"></button></span></div>
+<div class="srow"><span>Challenge (timed)</span><label class="chk"><input id="rTimed" type="checkbox"><i></i></label></div>
+<div class="srow"><span>Duration (s)</span><span class="sld"><input type="range" id="rDur" min="15" max="300" step="15"><output></output></span></div>
+</div><div class="tabp" id="ptab_vehicles" style="display:none">
+<h3>VEHICLE RANGE</h3><p class="note lead">Drivers &amp; passengers in real Rob Run cars.</p>
+<div class="srow"><span>Vehicle</span><span class="arr"><button class="al" type="button"></button><select id="vVeh"></select><b></b><button class="ar" type="button"></button></span></div>
+<div class="srow"><span>Speed</span><span class="arr"><button class="al" type="button"></button><select id="vMode"><option value="random">Random</option><option value="custom">Custom</option></select><b></b><button class="ar" type="button"></button></span></div>
+<div class="srow" id="vValRow"><span>Custom speed (km/h)</span><span class="sld"><input type="range" id="vVal" min="20" max="180" step="5"><output></output></span></div>
+<div class="srow"><span>Road distances (m)</span><span class="tog multi" id="vDistT"></span></div>
+<div class="srow"><span>Direction</span><span class="arr"><button class="al" type="button"></button><select id="vDir"><option value="both">Both ways</option><option value="lr">Left → right</option><option value="rl">Right → left</option></select><b></b><button class="ar" type="button"></button></span></div>
+<div class="srow"><span>Route</span><span class="arr"><button class="al" type="button"></button><select id="vRoute"><option value="pass">Cross, turn &amp; pass you</option><option value="headon">Coming at you: handbrake stop &amp; bail out</option><option value="drift">Crossing: handbrake 90° &amp; bail out</option><option value="cross">Straight across</option><option value="mixed">Mixed</option></select><b></b><button class="ar" type="button"></button></span></div>
+<div class="srow"><span>Cars at once</span><span class="sld"><input type="range" id="vMax" min="1" max="6" step="1"><output></output></span></div>
+<div class="srow"><span>Occupants</span><span class="arr"><button class="al" type="button"></button><select id="vOcc"><option value="driver">Driver</option><option value="front">Front seats</option><option value="full">All seats</option></select><b></b><button class="ar" type="button"></button></span></div>
+<div class="srow"><span>Helicopters (land &amp; crew gets out)</span><label class="chk"><input id="vHeli" type="checkbox"><i></i></label></div>
+<div class="srow" id="vHeliRow"><span>Helicopter %</span><span class="sld"><input type="range" id="vHeliPct" min="5" max="100" step="5"><output></output></span></div>
+<div class="srow"><span>Concrete cover</span><label class="chk"><input id="vCover" type="checkbox"><i></i></label></div>
+<div class="srow"><span>Ammo</span><span class="arr"><button class="al" type="button"></button><select id="vAmmo"><option value="inf">Infinite (no reload)</option><option value="reload">Reload, infinite reserve</option><option value="limited">Limited reserve</option></select><b></b><button class="ar" type="button"></button></span></div>
+</div><div class="tabp" id="ptab_drills" style="display:none">
+<h3>DRILLS</h3><p class="note lead" id="drillDesc"></p><p class="note best" id="drillBest"></p>
+<div class="srow"><span>Drill</span><span class="arr"><button class="al" type="button"></button><select id="dKind"><option value="gridshot">Gridshot</option><option value="micro">Microflicks</option><option value="tracking">Tracking</option><option value="strafe">Strafe tracking</option></select><b></b><button class="ar" type="button"></button></span></div>
+<div class="srow"><span>Duration (s)</span><span class="sld"><input type="range" id="dDur" min="30" max="120" step="15"><output></output></span></div>
+</div><div class="tabp" id="ptab_survival" style="display:none">
+<h3>SURVIVAL</h3><p class="note lead">Hold Sale Center against waves of cops. Earn cash for kills and spend it at the buyer's van between waves.</p><p class="note best" id="survBest"></p>
+<div class="srow"><span>Map</span><span class="arr"><button class="al" type="button"></button><select id="sMap"><option value="salecenter">Sale Center</option><option value="bank">Looty Bay · Bank</option><option value="police">Looty Bay · Police Station</option><option value="hotel">Looty Bay · Grand Hotel</option><option value="gallery">Looty Bay · Art Gallery</option><option value="stripclub">Looty Bay · Strip Club</option></select><b></b><button class="ar" type="button"></button></span></div>
+<div class="srow"><span>Difficulty</span><span class="arr"><button class="al" type="button"></button><select id="sDiff"><option value="easy">Easy</option><option value="normal">Normal</option><option value="hard">Hard</option><option value="brutal">Brutal</option><option value="impossible">Impossible (aimbot cops)</option></select><b></b><button class="ar" type="button"></button></span></div>
+<div class="srow"><span>Starting wave</span><span class="sld"><input type="range" id="sWave" min="1" max="20" step="1"><output></output></span></div>
+<div class="srow"><span>Creative loadout <small>(your loadout, free gear)</small></span><label class="chk"><input id="sCreative" type="checkbox"><i></i></label></div>
+<div class="srow" id="sCopsRow"><span>Cops <small>(turn off with creative for 1v1s)</small></span><label class="chk"><input id="sCops" type="checkbox"><i></i></label></div>
+<div class="srow"><span>Friendly fire</span><label class="chk"><input id="sFF" type="checkbox"><i></i></label></div>
+<h3 class="mpH">PLAY WITH FRIENDS</h3>
+<div class="srow"><span>Host this game</span><button class="kb" id="btnHost" type="button">HOST · GET CODE</button></div>
+<div class="srow"><span>Join a friend</span><span class="joinR"><input type="text" class="stxt sm" id="joinCode" maxlength="5" placeholder="CODE" autocomplete="off" spellcheck="false"><button class="kb" id="btnJoin" type="button">JOIN</button></span></div>
+<p class="note netSt" id="netStatus"></p>
+</div>
+    <button class="setConfirm start" id="btnRange" data-mode="range">START RANGE</button><button class="setConfirm start" id="btnVeh" data-mode="vehicles">START VEHICLES</button><button class="setConfirm start" id="btnSurv" data-mode="survival">START SURVIVAL</button><button class="setConfirm start" id="btnDrill" data-mode="drills">START DRILL</button>
+    <div class="setFoot"><button class="fk" id="btnPlayBack"><kbd>ESC</kbd>BACK</button><span class="fk info">SINGLE PLAYER · AIM TRAINER</span></div>
+  </div>
+  <!-- LOADOUT -->
+  <div class="scr rr" id="scr_loadout">
+    <div class="setWm">LOADOUT</div><div class="setWm2">LOADOUT</div><div class="setT">LOADOUT</div>
+    <div class="tabp ldList">
+      <h3>ASSAULT RIFLES</h3><div class="wgrid" id="ars"></div>
+      <h3>SMGS</h3><div class="wgrid" id="smgs"></div>
+      <h3>LMG &amp; DMR</h3><div class="wgrid" id="others"></div>
+      <h3>PISTOLS</h3><div class="wgrid" id="pistols"></div>
+    </div>
+    <div class="wdet"><div id="winfo"></div><canvas id="pat" width="220" height="250"></canvas></div>
+    <div class="setFoot"><button class="fk" id="btnLoadoutBack"><kbd>ESC</kbd>BACK</button><span class="fk info">CLICK A GUN, THEN PICK MK1–MK3</span></div>
+  </div>
+  <!-- SETTINGS (laid out like Rob Run's own settings) -->
+  <div class="scr rr" id="scr_settings">
+    <div class="setWm">SETTINGS</div><div class="setWm2">SETTINGS</div>
+    <div class="setT">SETTINGS</div>
+    <div class="tabs" id="setTabs"><button data-tab="graphics" class="on">GRAPHICS</button><button data-tab="sound">SOUND</button><button data-tab="controls">CONTROLS</button><button data-tab="other">OTHER</button></div>
+    <div class="tabp" id="tab_graphics">
+      <h3>GENERAL</h3>
+      <div class="srow"><span>Fullscreen</span><label class="chk"><input type="checkbox" id="fsChk"><i></i></label></div>
+      <div class="srow"><span>Render Resolution</span><span class="sld"><input type="range" data-s="renderScale" min="0.5" max="1" step="0.05"><output></output></span></div>
+      <div class="srow"><span>Graphics Quality</span><span class="arr"><button class="al" type="button"></button><select data-s="quality"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select><b></b><button class="ar" type="button"></button></span></div>
+      <p class="note">Changing Graphics Quality restarts the trainer.</p>
+    </div>
+    <div class="tabp" id="tab_sound" style="display:none">
+      <h3>GENERAL</h3>
+      <div class="srow"><span>Master Volume</span><span class="sld"><input type="range" data-s="volume" min="0" max="1" step="0.05"><output></output></span></div>
+      <div class="srow"><span>Hit Marker Sound</span><label class="chk"><input type="checkbox" data-s="hitmarkerSound"><i></i></label></div>
+    </div>
+    <div class="tabp" id="tab_controls" style="display:none">
+      <h3>MOUSE</h3>
+      <div class="srow"><span>General Sensitivity</span><span class="sld"><input type="range" data-s="sens" min="0.05" max="1" step="0.01"><output></output></span></div>
+      <div class="srow"><span>ADS Sensitivity</span><span class="sld"><input type="range" data-s="sensAim" min="0.05" max="1" step="0.01"><output></output></span></div>
+      <div class="srow"><span>Invert Mouse Y-Axis</span><label class="chk"><input type="checkbox" data-s="invertY"><i></i></label></div>
+      <h3>GAMEPLAY</h3>
+      <div class="srow"><span>Hold to Aim</span><label class="chk"><input type="checkbox" data-s="holdAim"><i></i></label></div>
+      <div class="srow"><span>Hold to Crouch</span><label class="chk"><input type="checkbox" data-s="holdCrouch"><i></i></label></div>
+      <div class="srow"><span>Hold to Sprint</span><label class="chk"><input type="checkbox" data-s="holdSprint"><i></i></label></div>
+      <div class="srow"><span>Aim Mode</span><span class="arr"><button class="al" type="button"></button><select data-s="aimMode"><option value="third_person">Third Person</option><option value="first_person">First Person</option></select><b></b><button class="ar" type="button"></button></span></div>
+      <div class="srow"><span>Shoulder</span><span class="arr"><button class="al" type="button"></button><select data-s="shoulderSide"><option value="1">Right</option><option value="-1">Left</option></select><b></b><button class="ar" type="button"></button></span></div>
+      <div class="srow"><span>Dynamic Spread Display</span><label class="chk"><input type="checkbox" data-s="dynSpread"><i></i></label></div>
+      <div id="bindList"></div><button id="btnBindReset" style="display:none"></button>
+    </div>
+    <div class="tabp" id="tab_other" style="display:none">
+      <h3>GENERAL</h3>
+      <div class="srow"><span>Player Name</span><input type="text" class="stxt" data-s="playerName" maxlength="20"></div>
+      <div class="srow"><span>Display performance metrics</span><label class="chk"><input type="checkbox" data-s="showFps"><i></i></label></div>
+      <div class="srow"><span>Display Key Markers in HUD</span><label class="chk"><input type="checkbox" data-s="keyMarkers"><i></i></label></div>
+    </div>
+    <button class="setConfirm" id="btnSaveSettings">CONFIRM</button>
+    <div class="setFoot"><button class="fk" id="setBack"><kbd>ESC</kbd>BACK</button><button class="fk" id="setDef"><kbd>R</kbd>DEFAULT</button><span class="fk info">SINGLE PLAYER · AIM TRAINER</span></div>
+    <div id="bindModal" class="modal" style="display:none"><div class="res"><div class="qt">CHANGE KEY</div><div id="bindAction"></div><p class="note">Press a new key or mouse button, or press Esc to cancel</p></div></div>
+  </div>
+  <!-- STATS -->
+  <div class="scr rr" id="scr_stats"><div class="setWm">STATS</div><div class="setWm2">STATS</div><div class="setT">STATS</div><div class="tabp" id="statsBody"></div><div class="setFoot"><button class="fk" id="btnStatsBack"><kbd>ESC</kbd>BACK</button><span class="fk info">SAVED ON THIS PC</span></div></div>
+  <!-- RESULTS -->
+  <div class="scr" id="scr_results"><div class="res"><div id="resTitle"></div><div id="resScore"></div><div id="resPb"></div><div id="resRows"></div>
+    <div class="rowbtn"><button class="btn" id="btnResRetry">RETRY</button><button class="btn ghost" id="btnResDrills">OTHER DRILLS</button><button class="btn ghost" id="btnResMenu">MENU</button></div></div></div>
+  <!-- ARMORY -->
+  <div class="scr rr" id="scr_armory"><div class="setWm">ARMORY</div><div class="setWm2">ARMORY</div><div class="setT">ARMORY</div><div class="tabp"><h3>BUY <span id="cashNow"></span></h3><div id="armoryList"></div></div><button class="setConfirm" id="btnArmoryDone">BACK TO FIGHT</button></div>
+  <!-- PAUSE -->
+  <div class="scr" id="scr_pause">
+    <div class="pmClick" id="pmClick"></div>
+    <div class="pmPanel">
+      <div class="pmName" id="pmName">Player</div>
+      <div class="pmInfo"><span id="pmMode">FIRING RANGE</span><span>SINGLE PLAYER</span></div>
+      <div class="pmList">
+        <button class="pmb" id="btnResume"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>RESUME</button>
+        <button class="pmb" id="btnRestart"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>RESTART</button>
+        <button class="pmb" id="btnModeOpts"><svg viewBox="0 0 24 24"><path d="M3 5h18v2H3zm0 6h12v2H3zm0 6h18v2H3zM17 10h4v4h-4z"/></svg>MODE SETTINGS</button>
+        <button class="pmb" id="btnPauseInv"><svg viewBox="0 0 24 24"><path d="M9 3h6v3h5v14H4V6h5zm2 0v3h2V3zM6 9v9h12V9z"/></svg><span id="pmInvL">CREATIVE</span></button>
+        <button class="pmb" id="btnPauseLoadout" style="display:none"><svg viewBox="0 0 24 24"><path d="M2 10h14l2-2h4v3h-3l-1 2H9l-1 4H5l1-4H2z"/></svg>LOADOUT</button>
+        <button class="pmb" data-go="stats"><svg viewBox="0 0 24 24"><path d="M4 20h16v-2H4zm1-4h3V9H5zm5 0h3V4h-3zm5 0h3v-5h-3z"/></svg>STATS</button>
+        <button class="pmb" id="btnQuit"><svg viewBox="0 0 24 24"><path d="M10 4H4v16h6v-2H6V6h4zm4 3-1.4 1.4 2.6 2.6H8v2h7.2l-2.6 2.6L14 17l5-5z"/></svg>QUIT TO MAIN MENU</button>
+      </div>
+      <div class="pmBottom"><button class="pmIc" data-go="settings" title="Settings"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7 7 0 0 0-1.7-1L15 3h-4l-.3 2.9a7 7 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7 7 0 0 0 1.7 1L11 21h4l.3-2.9a7 7 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg></button><button class="pmIc" id="btnExit2" title="Quit game"><svg viewBox="0 0 24 24"><path d="M4 3h10v4h-2V5H6v14h6v-2h2v4H4zm12 4 5 5-5 5-1.4-1.4 2.6-2.6H9v-2h8.2l-2.6-2.6z"/></svg></button></div>
+    </div>
+    <div class="pmStrip"><span>MENU</span></div>
+  </div>
+  <!-- QUIT CONFIRM -->
+  <div class="scr" id="scr_quit"><div class="res"><div id="resTitle2" class="qt">QUIT ROB RUN AIM TRAINER?</div><div class="rowbtn"><button class="btn red" id="btnQuitYes">QUIT</button><button class="btn ghost" id="btnQuitNo">CANCEL</button></div></div></div>
+</div>
+
+<script src="data/three.min.js"></script>
+<script src="data/bvh.umd.js"></script>
+<script src="data/weapons.js"></script>
+<script src="data/icons.js"></script>
+<script src="data/icons2.js"></script>
+<script src="data/hud.js"></script>
+<script src="data/props.js"></script>
+<script src="data/itemmodels.js"></script>
+<script src="data/heli.js"></script>
+<script src="data/items.js"></script>
+<script src="data/seats.js"></script>
+<script src="data/char.js"></script>
+<script src="data/guns.js"></script>
+<script src="data/cars.js"></script>
+<script src="data/peerjs.min.js"></script>
+<script src="js/core.js"></script>
+<script src="js/assets.js"></script>
+<script src="js/maploader.js"></script>
+<script src="js/doors.js"></script>
+<script src="js/world.js"></script>
+<script src="js/player.js"></script>
+<script src="js/items.js"></script>
+<script src="js/actors.js"></script>
+<script src="js/modes.js"></script>
+<script src="js/net.js"></script>
+<script src="js/drills.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

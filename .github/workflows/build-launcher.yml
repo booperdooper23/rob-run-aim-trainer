@@ -1,0 +1,18 @@
+name: Build launcher exe
+# Builds "Rob Run Aim Trainer.exe" from launcher/Program.cs on GitHub's own Windows machine,
+# so anyone can use an exe made straight from the source in this repo.
+on:
+  workflow_dispatch:
+  push:
+    paths: ["launcher/**"]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: "8.0.x" }
+      - run: dotnet publish launcher/RobRunAimTrainer.csproj -c Release -o out
+      - run: Get-FileHash "out/Rob Run Aim Trainer.exe" -Algorithm SHA256 | Format-List
+      - uses: actions/upload-artifact@v4
+        with: { name: launcher-exe, path: "out/Rob Run Aim Trainer.exe" }
