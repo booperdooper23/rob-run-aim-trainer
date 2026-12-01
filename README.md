@@ -5,12 +5,13 @@ and the Looty Bay locations, with play-with-friends by code. **Private repo, not
 (it uses Rob Run's own models, maps and sounds, so it's for me and a few friends only).
 
 ## Download
-Get **RRAT-v2.zip** from the [Releases](../../releases) page, unzip it anywhere, run `Rob Run Aim Trainer.exe`.
+Green **Code** button → **Download ZIP** (about 1 GB). Unzip it, open `dist/Rob Run Aim Trainer v2`,
+and run `Rob Run Aim Trainer.exe`. That folder is the complete, ready-to-run trainer; copy it anywhere.
 Windows will say "Windows protected your PC" because the exe isn't code-signed: click **More info → Run anyway**.
 
 ## Is it safe? Check it yourself
-- **VirusTotal:** see the link in the release notes (scan of the exact exe and zip).
-- **SHA-256** of the release files is in the release notes and in `SHA256SUMS.txt`. Check your copy in PowerShell:
+- **VirusTotal:** https://www.virustotal.com/gui/file/fa79b5c19908bfba12f6e68eae79e366218620306e7cd5fa9065df197a07e925 (scan of the exact exe).
+- **SHA-256** of the release files of the exe is in `SHA256SUMS.txt`. Check your copy in PowerShell:
   `Get-FileHash "Rob Run Aim Trainer.exe"`
 - **What the exe does** (all ~80 lines are in [`launcher/Program.cs`](launcher/Program.cs)):
   1. Starts a tiny web server on `127.0.0.1` (your own PC only, port 47615) that serves the `www` folder next to it.
@@ -36,4 +37,4 @@ Only game data (positions, shots, hits, names) is sent, and only to the players 
 | `game/build.py` | Packs `game/src` plus the exported game data into the `www` folder |
 | `tools/` | Python scripts used to export maps, characters, guns, cars and sounds from Rob Run's files |
 
-The exported game data (models, textures, maps, sounds) is only in the release zip, not in the repo.
+| `dist/` | The built, ready-to-run trainer (exe + game data, maps, sounds) |

@@ -1,2 +1,1 @@
-fa79b5c19908bfba12f6e68eae79e366218620306e7cd5fa9065df197a07e925  Rob Run Aim Trainer.exe
-dcf87d3fc638dd0be6d50fd4152a6ba4f102ee304dd9885ff046c2c193627432  RRAT-v2.zip
+fa79b5c19908bfba12f6e68eae79e366218620306e7cd5fa9065df197a07e925  dist/Rob Run Aim Trainer v2/Rob Run Aim Trainer.exe
