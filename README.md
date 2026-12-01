@@ -5,14 +5,20 @@ and the Looty Bay locations, with play-with-friends by code. **Private repo, not
 (it uses Rob Run's own models, maps and sounds, so it's for me and a few friends only).
 
 ## Download
-Green **Code** button → **Download ZIP** (about 1 GB). Unzip it, open `dist/Rob Run Aim Trainer v2`,
-and run `Rob Run Aim Trainer.exe`. That folder is the complete, ready-to-run trainer; copy it anywhere.
+1. Under **Releases** on the right side of this page, click **Rob Run Aim Trainer** (the one marked *Latest*),
+   or go straight to the [latest release](../../releases/latest).
+2. Under **Assets**, download **Rob.Run.Aim.Trainer.zip** (about 557 MB).
+3. Unzip it anywhere and run `Rob Run Aim Trainer.exe`. Keep the files that come with it in the same folder.
+
 Windows will say "Windows protected your PC" because the exe isn't code-signed: click **More info → Run anyway**.
+
+Don't use the green **Code → Download ZIP** button: that's the whole repo with all the source and tools (about 1 GB).
+The release zip is just the trainer.
 
 ## Is it safe? Check it yourself
 - **VirusTotal:** https://www.virustotal.com/gui/file/fa79b5c19908bfba12f6e68eae79e366218620306e7cd5fa9065df197a07e925 (scan of the exact exe).
-- **SHA-256** of the release files of the exe is in `SHA256SUMS.txt`. Check your copy in PowerShell:
-  `Get-FileHash "Rob Run Aim Trainer.exe"`
+- **SHA-256 hashes:** the exe's hash is in `SHA256SUMS.txt`, and the release page lists the zip's hash next to the download.
+  Check your copy in PowerShell: `Get-FileHash "Rob Run Aim Trainer.exe"`
 - **What the exe does** (all ~80 lines are in [`launcher/Program.cs`](launcher/Program.cs)):
   1. Starts a tiny web server on `127.0.0.1` (your own PC only, port 47615) that serves the `www` folder next to it.
      It refuses any path outside `www`.
