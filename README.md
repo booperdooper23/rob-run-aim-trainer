@@ -36,5 +36,4 @@ Only game data (positions, shots, hits, names) is sent, and only to the players 
 | `game/src/` | The game's source: JavaScript, HTML, CSS (`net.js` is the multiplayer code) |
 | `game/build.py` | Packs `game/src` plus the exported game data into the `www` folder |
 | `tools/` | Python scripts used to export maps, characters, guns, cars and sounds from Rob Run's files |
-
 | `dist/` | The built, ready-to-run trainer (exe + game data, maps, sounds) |
