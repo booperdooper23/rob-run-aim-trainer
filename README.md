@@ -1,8 +1,7 @@
-# Rob Run Aim Trainer (private)
+# Rob Run Aim Trainer
 
 A fan-made aim trainer for ROB RUN: firing range, vehicle range and cop-wave survival on Sale Center
-and the Looty Bay locations, with play-with-friends by code. **Private repo, not for public release**
-(it uses Rob Run's own models, maps and sounds, so it's for me and a few friends only).
+and the Looty Bay locations, with play-with-friends by code. Not affiliated with ROB RUN.
 
 ## Download
 1. Under **Releases** on the right side of this page, click **Rob Run Aim Trainer** (the one marked *Latest*),
