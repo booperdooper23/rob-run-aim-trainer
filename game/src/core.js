@@ -90,7 +90,9 @@ const Audio_ = {
   playReal(n, vol=1, lp=null, rate=1, pan=null, loop=false){ const L=this.real[n]; if(!L) return false; const b=L[(Math.random()*L.length)|0]; const a=this.ctx(), s=a.createBufferSource(); s.buffer=b; s.loop=loop; s.playbackRate.value=rate; const g=a.createGain(); g.gain.value=vol; let node=s;
     if(lp){ const f=a.createBiquadFilter(); f.type="lowpass"; f.frequency.value=lp; node=node.connect(f); }
     if(pan!=null&&a.createStereoPanner){ const p=a.createStereoPanner(); p.pan.value=pan; node=node.connect(p); }
-    node.connect(g).connect(this.master); s.start(); return loop?{src:s,gain:g}:true; },
+    node.connect(g).connect(this.master); s.start(); const A=this._act=this._act||new Set(); A.add(s); s.onended=()=>A.delete(s); return loop?{src:s,gain:g}:true; },
+  // stop everything that's playing (keepLoops: leave the map's ambience running)
+  hush(keepLoops){ const keep=new Set(keepLoops?Object.values(this._loops||{}).map(L=>L.src):[]); for(const s of this._act||[]) if(!keep.has(s)) try{ s.stop(); }catch(e){} if(!keepLoops) this._loops={}; },
   // a sound placed in the world: quieter and duller with distance, panned left/right from where you're looking
   at(n, pos, vol=1, range=60){ if(!this.real[n]) return false; if(!pos||typeof camera==="undefined") return this.playReal(n,vol); const d=camera.position.distanceTo(pos); if(d>range) return true;
     const att=Math.pow(1-d/range,1.6); const v=pos.clone().sub(camera.position).normalize(), rgt=new THREE.Vector3(1,0,0).applyQuaternion(camera.quaternion);

@@ -11,7 +11,7 @@ Stats.reset();
 
 const Mode = { id:null, infiniteAmmo:true, limited:false,
   setAmmo(m){ this.infiniteAmmo=m==="inf"; this.limited=m==="limited"; }, allowSwap:true, actors:[], cars:[], cops:[], timer:0, onKill:null, onPlayerDown:null,
-  clear(){ Van.clear(); Loot.clear(); Drill.clear&&Drill.clear(); Mode.noFire=false; Mode.pistolOnly=false; Player.sel=-1; Player.gunHolder.visible=true; if(this.id==="survival" && Player._rangeSlots){ S.slots=Player._rangeSlots; S.activeSlot=0; Player._rangeSlots=null; saveSettings(); }
+  clear(){ HUD.copMarkers(false); HUD.vanMarker&&HUD.vanMarker(false); Audio_.hush(true); Van.clear(); Loot.clear(); Drill.clear&&Drill.clear(); Mode.noFire=false; Mode.pistolOnly=false; Player.sel=-1; Player.gunHolder.visible=true; if(this.id==="survival" && Player._rangeSlots){ S.slots=Player._rangeSlots; S.activeSlot=0; Player._rangeSlots=null; saveSettings(); }
     for(const a of this.actors) a.dispose&&a.dispose(); for(const c of this.cars){ for(const k of c.cops||[]) if(!this.cops.includes(k)) k.dispose(); c.dispose(); } for(const c of this.cops) c.dispose(); this.actors=[]; this.cars=[]; this.cops=[]; FX.clearHoles(); this.onKill=null; this.onPlayerDown=null; this.update=null; for(const o of this.props||[]) scene.remove(o); this.props=[]; Cover.clear(); Grenades.clear(); Inventory.useT=0; },
 };
 
@@ -454,7 +454,7 @@ function survSpawnPoint(spread){ // where a player (re)appears: by the buyer, or
 function survRespawn(){ const free=!Survival.cfg.cops; const sp=survSpawnPoint(free?[6,26]:Net.count()>1?[0.6,2.2]:null); Player.spawn(sp, free?Math.random()*Math.PI*2:Math.PI/2); Player.armor=0;
   if(Survival.cfg.creative){ Inventory.reset(true); } HUD.toast(free?"BACK IN":"YOU'RE BACK IN THE FIGHT"); }
 function waveCleared(){ // runs for everyone (the host decides when, friends follow its snapshot)
-  HUD.copMarkers(false); Survival.waveT=0; Survival.state="intermission"; const bonus=Math.round(250*Survival.wave*survD().cash); Survival.money+=bonus;
+  HUD.copMarkers(false); Survival.waveT=0; Survival.state="intermission"; Survival.t=30; const bonus=Math.round(250*Survival.wave*survD().cash); Survival.money+=bonus;
   if(!Survival.cfg.creative){ const id=Inventory.ammoIdFor(Player.F.cls), want=Player.W.stats.mag*6, have=Inventory.ammoCount(id); if(have<want) Inventory.add(id,want-have); } Survival.refill=true;
   HUD.toast(`WAVE ${Survival.wave} CLEARED  +$${bonus}  ·  AMMO REFILLED  ·  THE BUYER'S VAN IS OPEN`); Audio_.wave();
   if(!Player.alive) setTimeout(()=>{ if(Mode.id==="survival"&&!Player.alive) survRespawn(); }, 600); }

@@ -188,7 +188,7 @@ const Menu = {
       <h3>Per weapon</h3><table><tr><th>Weapon</th><th>Shots</th><th>Accuracy</th><th>HS rate</th><th>Kills</th></tr>${rows||"<tr><td colspan=5>No shots yet</td></tr>"}</table>
       <h3>Challenge bests</h3><table><tr><th>Bots</th><th>Distances</th><th>Weapon</th><th>Score</th></tr>${bests||"<tr><td colspan=4>No challenges yet</td></tr>"}</table>`;
   },
-  results(r){ this._results=r; $("btnResDrills").style.display=Mode.id==="drills"?"":"none"; Input.locked&&document.exitPointerLock(); this.show("results");
+  results(r){ this._results=r; HUD.copMarkers(false); HUD.vanMarker&&HUD.vanMarker(false); Audio_.hush(true); $("btnResDrills").style.display=Mode.id==="drills"?"":"none"; Input.locked&&document.exitPointerLock(); this.show("results");
     $("resTitle").textContent=r.title; $("resScore").textContent=r.score; $("resPb").textContent=r.pb?"NEW PERSONAL BEST":(r.prev?`Best: ${r.prev}`:""); $("resRows").innerHTML=r.rows.map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join(""); },
   render_armory(){
     $("cashNow").textContent=`$${Survival.money}`;

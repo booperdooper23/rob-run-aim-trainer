@@ -66,10 +66,10 @@ async function boot(){ try{ const v=document.getElementById('ver'); if(v&&window
   $("btnBindReset").onclick=()=>{ S.keys=Object.assign({},DEF_SETTINGS.keys); saveSettings(); Menu.renderBinds(); };
   Game.onMouseBind=(e)=>{ if(!Menu._binding) return false; e.preventDefault(); Menu.finishBind("Mouse"+e.button); return true; };
   $("btnRestart").onclick=()=>{ const f={range:startRange,vehicles:startVehicles,survival:startSurvival,drills:()=>Drill.start()}[Mode.id]; startMatch(f); };
-  $("btnQuit").onclick=()=>{ Net.leave(); Mode.clear(); Game.inMatch=false; Mode.id=null; Menu.show("main"); };
+  $("btnQuit").onclick=()=>{ Net.leave(); Mode.clear(); Audio_.hush(); Game.inMatch=false; Mode.id=null; Menu.show("main"); };
   $("btnResRetry").onclick=()=>{ const f=(Menu._results&&Menu._results.retry)||{range:startRange,vehicles:startVehicles,survival:startSurvival}[Mode.id]; startMatch(f); };
   $("btnResDrills").onclick=()=>{ Mode.clear(); Game.inMatch=false; Mode.id=null; Menu._ptab="drills"; Menu.show("play"); };
-  $("btnResMenu").onclick=()=>{ Net.leave(); Mode.clear(); Game.inMatch=false; Mode.id=null; Menu.show("main"); };
+  $("btnResMenu").onclick=()=>{ Net.leave(); Mode.clear(); Audio_.hush(); Game.inMatch=false; Mode.id=null; Menu.show("main"); };
   $("btnArmoryDone").onclick=()=>{ Menu.hide(); lockPointer(); };
   $("btnPauseLoadout").onclick=()=>Menu.show("loadout");
   $("btnPauseInv").onclick=()=>{ Menu.hide(); Inv.open(); };
