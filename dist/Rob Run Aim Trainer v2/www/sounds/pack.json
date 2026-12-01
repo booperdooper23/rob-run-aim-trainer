@@ -1,0 +1,445 @@
+{
+"aim_in": [
+"aim_in__1.ogg"
+],
+"aim_out": [
+"aim_out__1.ogg"
+],
+"ap_scalar": [
+"ap_scalar__1.ogg",
+"ap_scalar__2.ogg",
+"ap_scalar__3.ogg"
+],
+"ap_scalar_in": [
+"ap_scalar_in__1.ogg",
+"ap_scalar_in__2.ogg",
+"ap_scalar_in__3.ogg"
+],
+"car_horn": [
+"car_horn__1.ogg"
+],
+"cb_45": [
+"cb_45__1.ogg",
+"cb_45__2.ogg",
+"cb_45__3.ogg"
+],
+"cb_45_far": [
+"cb_45_far__1.ogg",
+"cb_45_far__2.ogg",
+"cb_45_far__3.ogg"
+],
+"cb_45_in": [
+"cb_45_in__1.ogg",
+"cb_45_in__2.ogg",
+"cb_45_in__3.ogg"
+],
+"click": [
+"click__1.ogg"
+],
+"crouch": [
+"crouch__1.ogg"
+],
+"door_glass_close": [
+"door_glass_close__1.ogg"
+],
+"door_glass_open": [
+"door_glass_open__1.ogg"
+],
+"door_metal_close": [
+"door_metal_close__1.ogg"
+],
+"door_metal_open": [
+"door_metal_open__1.ogg"
+],
+"door_wood_close": [
+"door_wood_close__1.ogg"
+],
+"door_wood_open": [
+"door_wood_open__1.ogg"
+],
+"dp_9": [
+"dp_9__1.ogg"
+],
+"dp_9_far": [
+"dp_9_far__1.ogg"
+],
+"dp_9_in": [
+"dp_9_in__1.ogg"
+],
+"drm_14": [
+"drm_14__1.ogg"
+],
+"drm_14_far": [
+"drm_14_far__1.ogg"
+],
+"drm_14_in": [
+"drm_14_in__1.ogg"
+],
+"dryfire": [
+"dryfire__1.ogg"
+],
+"engine_start": [
+"engine_start__1.ogg"
+],
+"equip1": [
+"equip1__1.ogg"
+],
+"equip2": [
+"equip2__1.ogg"
+],
+"flash_boom": [
+"flash_boom__1.ogg"
+],
+"frag_boom": [
+"frag_boom__1.ogg"
+],
+"glass": [
+"glass__1.ogg"
+],
+"glass_l": [
+"glass_l__1.ogg"
+],
+"glass_m": [
+"glass_m__1.ogg"
+],
+"heal_done": [
+"heal_done__1.ogg"
+],
+"heli": [
+"heli__1.ogg"
+],
+"heli_land": [
+"heli_land__1.ogg"
+],
+"hit_armor": [
+"hit_armor__1.ogg"
+],
+"hit_body": [
+"hit_body__1.ogg"
+],
+"hit_head": [
+"hit_head__1.ogg"
+],
+"hit_headarmor": [
+"hit_headarmor__1.ogg"
+],
+"hurt": [
+"hurt__1.ogg"
+],
+"impact_body": [
+"impact_body__1.ogg"
+],
+"impact_car": [
+"impact_car__1.ogg"
+],
+"impact_concrete": [
+"impact_concrete__1.ogg"
+],
+"impact_default": [
+"impact_default__1.ogg"
+],
+"impact_grass": [
+"impact_grass__1.ogg"
+],
+"impact_ground": [
+"impact_ground__1.ogg"
+],
+"impact_metal": [
+"impact_metal__1.ogg"
+],
+"impact_sand": [
+"impact_sand__1.ogg"
+],
+"impact_water": [
+"impact_water__1.ogg"
+],
+"impact_wood": [
+"impact_wood__1.ogg"
+],
+"inv_close": [
+"inv_close__1.ogg"
+],
+"inv_open": [
+"inv_open__1.ogg"
+],
+"jp_7": [
+"jp_7__1.ogg",
+"jp_7__2.ogg",
+"jp_7__3.ogg"
+],
+"jp_7_far": [
+"jp_7_far__1.ogg",
+"jp_7_far__2.ogg",
+"jp_7_far__3.ogg"
+],
+"jp_7_in": [
+"jp_7_in__1.ogg",
+"jp_7_in__2.ogg",
+"jp_7_in__3.ogg"
+],
+"jump": [
+"jump__1.ogg"
+],
+"kill": [
+"kill__1.ogg"
+],
+"kl_545": [
+"kl_545__1.ogg",
+"kl_545__2.ogg",
+"kl_545__3.ogg"
+],
+"kl_545_far": [
+"kl_545_far__1.ogg",
+"kl_545_far__2.ogg",
+"kl_545_far__3.ogg"
+],
+"kl_545_in": [
+"kl_545_in__1.ogg",
+"kl_545_in__2.ogg",
+"kl_545_in__3.ogg"
+],
+"knock": [
+"knock__1.ogg"
+],
+"land_glass": [
+"land_glass__1.ogg"
+],
+"land_grass": [
+"land_grass__1.ogg"
+],
+"land_sand": [
+"land_sand__1.ogg"
+],
+"land_water": [
+"land_water__1.ogg"
+],
+"land_wood": [
+"land_wood__1.ogg"
+],
+"lbr_44": [
+"lbr_44__1.ogg"
+],
+"lbr_44_far": [
+"lbr_44_far__1.ogg"
+],
+"lbr_44_in": [
+"lbr_44_in__1.ogg"
+],
+"lmg": [
+"lmg__1.ogg",
+"lmg__2.ogg",
+"lmg__3.ogg"
+],
+"lmg_far": [
+"lmg_far__1.ogg",
+"lmg_far__2.ogg",
+"lmg_far__3.ogg"
+],
+"lmg_in": [
+"lmg_in__1.ogg",
+"lmg_in__2.ogg",
+"lmg_in__3.ogg"
+],
+"loot_open": [
+"loot_open__1.ogg"
+],
+"loot_take": [
+"loot_take__1.ogg",
+"loot_take__2.ogg",
+"loot_take__3.ogg"
+],
+"mc_10": [
+"mc_10__1.ogg",
+"mc_10__2.ogg",
+"mc_10__3.ogg"
+],
+"mc_10_far": [
+"mc_10_far__1.ogg",
+"mc_10_far__2.ogg",
+"mc_10_far__3.ogg"
+],
+"mc_10_in": [
+"mc_10_in__1.ogg",
+"mc_10_in__2.ogg",
+"mc_10_in__3.ogg"
+],
+"money": [
+"money__1.ogg"
+],
+"pdw_90": [
+"pdw_90__1.ogg",
+"pdw_90__2.ogg",
+"pdw_90__3.ogg"
+],
+"pdw_90_far": [
+"pdw_90_far__1.ogg",
+"pdw_90_far__2.ogg",
+"pdw_90_far__3.ogg"
+],
+"pdw_90_in": [
+"pdw_90_in__1.ogg",
+"pdw_90_in__2.ogg",
+"pdw_90_in__3.ogg"
+],
+"pin": [
+"pin__1.ogg"
+],
+"plate": [
+"plate__1.ogg"
+],
+"rc_556": [
+"rc_556__1.ogg",
+"rc_556__2.ogg",
+"rc_556__3.ogg"
+],
+"rc_556_far": [
+"rc_556_far__1.ogg",
+"rc_556_far__2.ogg",
+"rc_556_far__3.ogg"
+],
+"rc_556_in": [
+"rc_556_in__1.ogg",
+"rc_556_in__2.ogg",
+"rc_556_in__3.ogg"
+],
+"reload_cb_45": [
+"reload_cb_45__1.ogg"
+],
+"reload_kl_545": [
+"reload_kl_545__1.ogg"
+],
+"reload_post": [
+"reload_post__1.ogg"
+],
+"reload_sr_reaper": [
+"reload_sr_reaper__1.ogg"
+],
+"reload_start": [
+"reload_start__1.ogg"
+],
+"siren": [
+"siren__1.ogg"
+],
+"skid": [
+"skid__1.ogg"
+],
+"smoke_boom": [
+"smoke_boom__1.ogg"
+],
+"sr_reaper": [
+"sr_reaper__1.ogg",
+"sr_reaper__2.ogg",
+"sr_reaper__3.ogg"
+],
+"sr_reaper_far": [
+"sr_reaper_far__1.ogg",
+"sr_reaper_far__2.ogg",
+"sr_reaper_far__3.ogg"
+],
+"sr_reaper_in": [
+"sr_reaper_in__1.ogg",
+"sr_reaper_in__2.ogg",
+"sr_reaper_in__3.ogg"
+],
+"star_h": [
+"star_h__1.ogg",
+"star_h__2.ogg",
+"star_h__3.ogg"
+],
+"star_h_far": [
+"star_h_far__1.ogg",
+"star_h_far__2.ogg",
+"star_h_far__3.ogg"
+],
+"star_h_in": [
+"star_h_in__1.ogg",
+"star_h_in__2.ogg",
+"star_h_in__3.ogg"
+],
+"step_run_glass": [
+"step_run_glass__1.ogg"
+],
+"step_run_grass": [
+"step_run_grass__1.ogg"
+],
+"step_run_sand": [
+"step_run_sand__1.ogg"
+],
+"step_run_water": [
+"step_run_water__1.ogg"
+],
+"step_run_wood": [
+"step_run_wood__1.ogg"
+],
+"step_walk_glass": [
+"step_walk_glass__1.ogg"
+],
+"step_walk_grass": [
+"step_walk_grass__1.ogg"
+],
+"step_walk_sand": [
+"step_walk_sand__1.ogg"
+],
+"step_walk_water": [
+"step_walk_water__1.ogg"
+],
+"step_walk_wood": [
+"step_walk_wood__1.ogg"
+],
+"unload": [
+"unload__1.ogg"
+],
+"vulture_50": [
+"vulture_50__1.ogg"
+],
+"vulture_50_far": [
+"vulture_50_far__1.ogg"
+],
+"vulture_50_in": [
+"vulture_50_in__1.ogg"
+],
+"whiz": [
+"whiz__1.ogg"
+],
+"step_walk_concrete": [
+"step_walk_wood__1.ogg"
+],
+"step_walk_metal": [
+"step_walk_wood__1.ogg"
+],
+"step_walk_ground": [
+"step_walk_wood__1.ogg"
+],
+"step_run_concrete": [
+"step_run_wood__1.ogg"
+],
+"step_run_metal": [
+"step_run_wood__1.ogg"
+],
+"step_run_ground": [
+"step_run_wood__1.ogg"
+],
+"land_concrete": [
+"land_wood__1.ogg"
+],
+"land_metal": [
+"land_wood__1.ogg"
+],
+"land_ground": [
+"land_wood__1.ogg"
+],
+"heal": [
+"heal_done__1.ogg"
+],
+"use": [
+"equip1__1.ogg"
+],
+"reload_end": [
+"reload_post__1.ogg"
+],
+"ap_scalar_far": [
+"cb_45_far__1.ogg",
+"cb_45_far__2.ogg",
+"cb_45_far__3.ogg"
+]
+}
